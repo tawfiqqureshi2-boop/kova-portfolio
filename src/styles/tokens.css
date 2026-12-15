@@ -1,0 +1,61 @@
+:root {
+  /* FeralUI-Inspired Surface & Brand Palette */
+  --bg-dark: #0b0d12;
+  --bg-dark-elevated: #141720;
+  --bg-black: #000000;
+  --bg-light: #f5f8f8;
+  --bg-stone: #eceff2;
+  --bg-white: #ffffff;
+
+  --ink-dark: #0d1321;
+  --ink-dark-muted: #525968;
+  --ink-light: #f5f8f8;
+  --ink-light-muted: rgba(245, 248, 248, 0.68);
+
+  --brand-blue: #2d48b4;
+  --brand-sky: #a9c9f0;
+  --brand-purple: #924ed8;
+  --brand-mist: #d9d9d9;
+  --brand-gradient-logo: linear-gradient(140deg, #6b3fc9 0%, #7c4ddb 55%, #8f63e6 100%);
+  --brand-gradient-cta: linear-gradient(125deg, #5f33ba 0%, #7042ce 52%, #8052dc 100%);
+  --brand-pill-blue: #4560c9;
+  --brand-ink: #ffffff;
+
+  --border-light: rgba(13, 19, 33, 0.11);
+  --border-dark: rgba(245, 248, 248, 0.14);
+
+  /* STRICT 4-SIZE FLUID TYPOGRAPHY SCALE (no other font-size values allowed) */
+  --text-display: clamp(2.35rem, 5.4vw, 4.75rem);
+  --text-title: clamp(1.5rem, 3vw, 2.75rem);
+  --text-body: clamp(1rem, 1.1vw, 1.125rem);
+  --text-ui: clamp(0.75rem, 0.85vw, 0.875rem);
+
+  /* Font Families */
+  --font-sans: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  /* Spacing & Container */
+  --shell-max: 1360px;
+  --shell-pad: clamp(1.125rem, 3.5vw, 3.25rem);
+  --section-pad: clamp(4rem, 8vw, 7.5rem);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-sheet: clamp(24px, 3vw, 44px);
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.34s;
+  --dur-med: 0.62s;
+  --dur-slow: 0.9s;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --section-pad: clamp(2.5rem, 5.5vw, 3.5rem);
+  }
+}

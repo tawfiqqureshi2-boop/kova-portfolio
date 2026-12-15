@@ -1,0 +1,198 @@
+/* Arounda-inspired Dark Results Section (#0B0C0B) */
+.results {
+  background: var(--bg-dark);
+  color: var(--ink-light);
+  padding-block: var(--section-pad);
+}
+
+.results__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.results__title {
+  font-size: var(--text-title);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.results__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brand-sky);
+}
+
+.results__pillars {
+  display: flex;
+  flex-direction: column;
+}
+
+.results__pillar {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 16px;
+  padding-block: clamp(16px, 2vw, 24px);
+  border-top: 1px solid var(--border-dark);
+}
+
+.results__pillar:last-child {
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.results__brace {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--text-ui);
+  color: var(--ink-light-muted);
+  font-weight: 500;
+}
+
+.results__pillar p {
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--ink-light);
+}
+
+/* Lower 3-Column Metrics Spotlight Grid */
+.results__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 44px);
+  padding-top: clamp(24px, 4vw, 44px);
+}
+
+.result-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 44px;
+  transition: opacity var(--dur-fast) var(--ease-ui), transform var(--dur-med) var(--ease-expo);
+}
+
+.results__grid.has-hover .result-card {
+  opacity: 0.38;
+}
+
+.results__grid.has-hover .result-card.is-hovered {
+  opacity: 1;
+}
+
+.result-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.result-tag {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-ui);
+  font-weight: 600;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--border-dark);
+  background: var(--bg-dark-elevated);
+  color: var(--ink-light);
+  transition: transform var(--dur-med) var(--ease-expo);
+}
+
+.result-tag--light {
+  background: var(--bg-white);
+  color: var(--ink-dark);
+  box-shadow: none;
+}
+
+.result-tag--lime {
+  background: var(--brand-pill-blue);
+  color: var(--brand-ink);
+  box-shadow: none;
+}
+
+.result-tag:nth-child(1) {
+  transform: rotate(-3deg);
+}
+
+.result-tag:nth-child(2) {
+  transform: rotate(2deg);
+}
+
+.result-tag:nth-child(3) {
+  transform: rotate(-2deg);
+}
+
+.result-card:hover .result-tag:nth-child(odd) {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.result-card:hover .result-tag:nth-child(even) {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+.result-card__num {
+  font-size: var(--text-display);
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-light);
+}
+
+.result-card__title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink-light);
+}
+
+.result-card__caption {
+  font-size: var(--text-ui);
+  line-height: 1.5;
+  color: var(--ink-light-muted);
+  max-width: 34ch;
+}
+
+@media (max-width: 900px) {
+  .results__top {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-bottom: clamp(1.5rem, 4vw, 2.25rem);
+  }
+
+  .results__pillar {
+    padding-block: 12px;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .results__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 16px;
+  }
+
+  .result-card {
+    padding: 16px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-dark-elevated);
+    border: 1px solid var(--border-dark);
+    gap: 8px;
+  }
+
+  .result-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .result-card__tags {
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+
+  .result-tag {
+    padding: 4px 9px;
+  }
+}

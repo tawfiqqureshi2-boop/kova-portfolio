@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>KOVA — Digital Product, Web &amp; Brand Studio</title>
+  <meta name="description" content="Senior design and frontend engineering for software teams shipping from first launch to global scale.">
+  <meta name="theme-color" content="#f5f8f8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236b3fc9'/%3E%3Cstop offset='100%25' stop-color='%238f63e6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Cpath d='M22 18v28M22 32l17-14M28 27l13 19' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Preloader (once per session, 1.3s, waits for fonts & first hero plate, 3s failsafe) -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M7 4v16M7 12l10-8M11 9l7 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>KOVA</span>
+      </div>
+      <span class="preloader__counter" id="preloader-counter">00</span>
+    </div>
+  </div>
+
+  <!-- Goodface-inspired Header (3-part spread at top -> compact floating pill on scroll) -->
+  <header class="site-header" id="site-header" data-header-theme="light">
+    <div class="site-header__bar">
+      <a href="#hero" class="brand-link" aria-label="KOVA Home">
+        <span class="brand-mark is-brand-shimmer" aria-hidden="true">
+          <span class="brand-mark__bg" aria-hidden="true"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M7 4v16M7 12l10-8M11 9l7 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">KOVA</span>
+      </a>
+
+      <nav class="header-nav" id="header-nav" aria-label="Primary"></nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-cta" data-open-inquiry>
+          <span aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span id="header-cta-label">Let's Talk</span>
+        </button>
+
+        <button
+          type="button"
+          class="header-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="header-menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__links" id="mobile-menu-links" aria-label="Mobile Navigation"></nav>
+    <button type="button" class="mobile-menu__cta" data-open-inquiry>Let's Talk</button>
+  </div>
+
+  <main id="main-content">
+    <!-- 1. Hero (FeralUI animated sweeping ribbon + Goodface centered editorial typography & interactive pills) -->
+    <section class="hero" id="hero" data-theme="light" aria-label="Introduction">
+      <canvas class="hero__ribbon" id="hero-ribbon" aria-hidden="true"></canvas>
+      <div class="hero__grain" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <h1 class="hero__title" id="hero-title" data-hero-reveal></h1>
+        <p class="hero__support" id="hero-support" data-hero-reveal></p>
+        <div class="hero__actions" id="hero-actions" data-hero-reveal>
+          <button type="button" class="hero-cta-primary is-brand-shimmer" data-open-inquiry>
+            <span id="hero-primary-cta">Let's Begin</span>
+            <span class="hero-cta-primary__icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+          <button type="button" class="hero-cta-secondary" data-open-inquiry>
+            <span class="hero-cta-secondary__dot" aria-hidden="true"></span>
+            <span id="hero-secondary-cta">Book a Call</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Project Showcase (Goodface-inspired Work Grid/List + Filter Sidebar) -->
+    <section class="work" id="work" data-theme="light" aria-labelledby="work-heading">
+      <div class="shell">
+        <div class="work__head">
+          <div>
+            <div class="work__title-row">
+              <h2 class="work__title" id="work-heading" data-reveal>Work</h2>
+              <span class="work__count" id="work-count">60+</span>
+            </div>
+            <p class="work__subtitle" id="work-subtitle" data-reveal></p>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Project layout view">
+            <button type="button" class="view-toggle__btn" data-view="grid" aria-pressed="true">Grid</button>
+            <button type="button" class="view-toggle__btn" data-view="list" aria-pressed="false">List</button>
+          </div>
+        </div>
+
+        <div class="work__workspace" id="work-workspace">
+          <aside class="work__filters" aria-label="Filter projects">
+            <div class="work__filters-top">
+              <span class="work__filters-heading">Filter work</span>
+              <button type="button" class="work__hide-btn" id="work-hide-filters">Hide</button>
+            </div>
+            <div>
+              <div class="filter-group__label">Industry</div>
+              <div class="filter-chips" id="filter-industries"></div>
+            </div>
+            <div>
+              <div class="filter-group__label">Deliverable</div>
+              <div class="filter-chips" id="filter-types"></div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="work__show-bar">
+              <button type="button" class="work__show-btn" id="work-show-filters">Show filters</button>
+              <span id="work-active-summary"></span>
+            </div>
+            <div id="work-items-mount"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Results (Arounda-inspired Dark Split + Spotlight Metrics) -->
+    <section class="results" id="results" data-theme="dark" aria-labelledby="results-heading">
+      <div class="shell">
+        <div class="results__top">
+          <h2 class="results__title" id="results-heading" data-reveal></h2>
+          <div class="results__pillars" id="results-pillars"></div>
+        </div>
+        <div class="results__grid" id="results-metrics"></div>
+      </div>
+    </section>
+
+    <!-- 4. Services (Goodface-inspired 2x2 Flip/Expand Cards + Industries Bar) -->
+    <section class="services" id="services" data-theme="light" aria-labelledby="services-heading">
+      <div class="shell">
+        <div class="services__head">
+          <h2 class="services__title" id="services-heading" data-reveal></h2>
+          <p class="services__subtitle" id="services-subtitle" data-reveal></p>
+        </div>
+        <div class="services__grid" id="services-grid"></div>
+        <div class="industries-bar">
+          <span class="industries-bar__label" id="industries-label"></span>
+          <div class="industries-bar__row" id="industries-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. About Us (Arounda-inspired Dark Editorial About) -->
+    <section class="about" id="about" data-theme="dark" aria-labelledby="about-heading">
+      <div class="shell">
+        <div class="about__top">
+          <h2 class="about__title" id="about-heading" data-reveal></h2>
+          <div class="about__team">
+            <div class="about__avatars" id="about-avatars"></div>
+            <div class="about__count" id="about-count">14+</div>
+            <div class="about__caption" id="about-caption"></div>
+          </div>
+        </div>
+
+        <div class="about__mid" id="about-mid"></div>
+
+        <div class="about__bottom">
+          <div class="about__partners" id="about-partners"></div>
+          <div class="about__divider" aria-hidden="true"></div>
+          <div class="about__stats" id="about-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Reviews (Goodface Swiper Carousel + 10s Auto-Advance + Afternow Bottom Curve) -->
+    <section class="reviews" id="reviews" data-theme="light" aria-labelledby="reviews-heading">
+      <div class="shell">
+        <div class="reviews__head">
+          <h2 class="reviews__title" id="reviews-heading" data-reveal>
+            Real
+            <span class="reviews__circled">
+              results
+              <svg class="reviews__oval" viewBox="0 0 210 82" aria-hidden="true">
+                <path d="M18 46 C12 20, 62 7, 114 9 C168 11, 198 28, 194 49 C190 69, 138 75, 86 73 C36 71, 14 55, 28 33"/>
+              </svg>
+            </span>
+            behind our work
+          </h2>
+        </div>
+      </div>
+
+      <div class="swiper reviews-swiper" id="reviews-swiper">
+        <div class="swiper-wrapper" id="reviews-wrapper"></div>
+      </div>
+
+      <div class="shell">
+        <div class="reviews__controls">
+          <button type="button" class="reviews__nav-btn" id="reviews-prev" aria-label="Previous review">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="reviews__dots" id="reviews-dots" role="tablist" aria-label="Select client review"></div>
+          <button type="button" class="reviews__nav-btn" id="reviews-next" aria-label="Next review">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer (Afternow Pure Black #000000) -->
+  <footer class="site-footer" id="footer" data-theme="dark">
+    <div class="shell">
+      <div class="footer__top">
+        <div>
+          <h2 class="footer__statement" id="footer-statement" data-reveal></h2>
+          <button type="button" class="afternow-cta" data-open-inquiry>
+            <span class="afternow-cta__tri-left" aria-hidden="true">&#9654;</span>
+            <span id="footer-cta-label">LET'S COLLABORATE</span>
+            <span class="afternow-cta__tri-right" aria-hidden="true">&#9654;</span>
+          </button>
+        </div>
+
+        <form class="newsletter" id="newsletter-form" novalidate>
+          <label class="newsletter__label" for="newsletter-email" id="newsletter-label">JOIN OUR NEWSLETTER</label>
+          <div class="newsletter__field">
+            <input
+              class="newsletter__input"
+              id="newsletter-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="Email address"
+              required
+            >
+            <button type="submit" class="newsletter__submit" id="newsletter-submit">SUBSCRIBE</button>
+          </div>
+          <p class="newsletter__note" id="newsletter-note"></p>
+          <div class="newsletter__status" id="newsletter-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="footer__bottom">
+        <div class="footer__legal">
+          <div class="footer__legal-links" id="footer-legal-links"></div>
+          <p class="footer__copyright" id="footer-copyright"></p>
+        </div>
+
+        <div class="footer__brand-col">
+          <svg class="footer__wordmark" id="footer-wordmark" viewBox="0 0 560 110" role="img" aria-label="KOVA Studio">
+            <defs>
+              <linearGradient id="kova-footer-grad" x1="0" y1="0" x2="560" y2="110" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7c4ddb"/>
+                <stop offset="52%" stop-color="#946ae8"/>
+                <stop offset="100%" stop-color="#b193f2"/>
+              </linearGradient>
+            </defs>
+            <g class="footer__letter-group">
+              <path class="footer__letter" d="M12 10h24v38l38-38h30L58 54l49 46H75L36 60v40H12V10Z"/>
+            </g>
+            <g class="footer__letter-group">
+              <path class="footer__letter" d="M188 8c34 0 58 20 58 47s-24 47-58 47-58-20-58-47 24-47 58-47Zm0 21c-20 0-33 11-33 26s13 26 33 26 33-11 33-26-13-26-33-26Z"/>
+            </g>
+            <g class="footer__letter-group">
+              <path class="footer__letter" d="M262 10h27l31 64 31-64h26l-45 90h-25l-45-90Z"/>
+            </g>
+            <g class="footer__letter-group">
+              <path class="footer__letter" d="M446 10h26l46 90h-26l-9-19h-48l-9 19h-26l46-90Zm13 27-16 33h32l-16-33Z"/>
+            </g>
+          </svg>
+          <div class="footer__socials" id="footer-socials"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Detail Modal -->
+  <div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-modal-title" aria-hidden="true">
+    <div class="modal-panel" id="case-modal-panel">
+      <div class="modal-header">
+        <h3 class="modal-title" id="case-modal-title"></h3>
+        <button type="button" class="modal-close" id="case-modal-close" aria-label="Close case study">&times;</button>
+      </div>
+      <div id="case-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Project Inquiry Modal -->
+  <div class="modal-backdrop" id="inquiry-modal" role="dialog" aria-modal="true" aria-labelledby="inquiry-modal-title" aria-hidden="true">
+    <div class="modal-panel" id="inquiry-modal-panel">
+      <div class="modal-header">
+        <h3 class="modal-title" id="inquiry-modal-title">Start a project</h3>
+        <button type="button" class="modal-close" id="inquiry-modal-close" aria-label="Close project inquiry">&times;</button>
+      </div>
+      <form class="inquiry-form" id="inquiry-form" novalidate>
+        <div class="inquiry-form__field">
+          <label for="inq-name">Your name</label>
+          <input id="inq-name" name="name" type="text" placeholder="Alex Mercer" required>
+        </div>
+        <div class="inquiry-form__field">
+          <label for="inq-email">Work email</label>
+          <input id="inq-email" name="email" type="email" placeholder="alex@company.com" required>
+        </div>
+        <div class="inquiry-form__field">
+          <label>Scope</label>
+          <div class="inquiry-form__scopes" id="inquiry-scopes">
+            <button type="button" class="filter-chip" data-scope="Product UI" aria-pressed="true">Product UI</button>
+            <button type="button" class="filter-chip" data-scope="Website" aria-pressed="false">Website</button>
+            <button type="button" class="filter-chip" data-scope="Brand System" aria-pressed="false">Brand System</button>
+            <button type="button" class="filter-chip" data-scope="Frontend Build" aria-pressed="false">Frontend Build</button>
+          </div>
+        </div>
+        <div class="inquiry-form__field">
+          <label for="inq-notes">What are you building?</label>
+          <textarea id="inq-notes" name="notes" placeholder="Timeline, product stage, and goals." required></textarea>
+        </div>
+        <button type="submit" class="btn-dark">Send brief</button>
+        <div class="inquiry-form__status" id="inquiry-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
